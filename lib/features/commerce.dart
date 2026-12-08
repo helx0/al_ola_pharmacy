@@ -34,7 +34,7 @@ class FlowPage extends StatelessWidget {
 class Panel extends StatelessWidget {
   final Widget child; final Color color;
   const Panel({super.key,required this.child,this.color=Colors.white});
-  @override Widget build(BuildContext context)=>Container(padding:const EdgeInsets.all(16),decoration:BoxDecoration(color:color,borderRadius:BorderRadius.circular(20),border:Border.all(color:AppColors.outline.withOpacity(.45))),child:child);
+  @override Widget build(BuildContext context)=>Material(color:color,shape:RoundedRectangleBorder(borderRadius:BorderRadius.circular(20),side:BorderSide(color:AppColors.outline.withOpacity(.45))),clipBehavior:Clip.antiAlias,child:Padding(padding:const EdgeInsets.all(16),child:child));
 }
 class SectionTitle extends StatelessWidget {
   final String text;const SectionTitle(this.text,{super.key});
