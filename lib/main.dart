@@ -9,9 +9,20 @@ import 'features/premium_store.dart';
 import 'features/commerce.dart';
 import 'features/local_services.dart';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'features/live/live_app.dart';
 
 Future<void> main() async {
  WidgetsFlutterBinding.ensureInitialized();
+ const live=bool.fromEnvironment('AL_OLA_LIVE');
+ if(live || kReleaseMode){
+   const url=String.fromEnvironment('SUPABASE_URL');
+   const key=String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+   if(!live || !url.startsWith('https://') || key.isEmpty){runApp(const LiveUnavailable());return;}
+   try{await Supabase.initialize(url:url,publishableKey:key);runApp(LiveApp(client:Supabase.instance.client));}catch(_){runApp(const LiveUnavailable());}
+   return;
+ }
  final prefs=await SharedPreferences.getInstance();
  runApp(PharmacyApp(prefs:prefs));
 }

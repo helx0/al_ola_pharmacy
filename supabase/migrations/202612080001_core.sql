@@ -102,7 +102,7 @@ grant execute on function public.submit_prescription(text) to authenticated;
 
 -- Cash checkout: price & stock controlled on the server, not by the client.
 -- items is an array of {product_id,quantity}. The whole transaction is atomic.
-create function public.place_order(p_request_id uuid,p_items jsonb,p_address_id uuid default null) returns uuid
+create function public.place_order(p_request_id uuid,p_items jsonb,p_expected_total_minor bigint,p_address_id uuid default null) returns uuid
 language plpgsql security definer set search_path='' as $$
 declare
  v_uid uuid:=auth.uid(); v_id uuid; v_address text; v_fee bigint:=0; v_subtotal bigint:=0;
@@ -131,6 +131,7 @@ begin
   if not found or not v_product.active or v_product.requires_prescription or v_product.stock<v_row.quantity then raise exception 'product unavailable'; end if;
   v_subtotal:=v_subtotal+v_product.price_minor*v_row.quantity;
  end loop;
+ if p_expected_total_minor is null or p_expected_total_minor<>v_subtotal+v_fee then raise exception 'price changed'; end if;
  insert into public.orders(user_id,request_id,address_snapshot,delivery_minor,subtotal_minor)
  values(v_uid,p_request_id,v_address,v_fee,v_subtotal) returning id into v_id;
  for v_row in select * from jsonb_to_recordset(p_items) as i(product_id uuid,quantity integer) order by product_id loop
@@ -140,6 +141,6 @@ begin
  end loop;
  return v_id;
 end; $$;
-revoke all on function public.place_order(uuid,jsonb,uuid) from public,anon,authenticated;
-grant execute on function public.place_order(uuid,jsonb,uuid) to authenticated;
+revoke all on function public.place_order(uuid,jsonb,bigint,uuid) from public,anon,authenticated;
+grant execute on function public.place_order(uuid,jsonb,bigint,uuid) to authenticated;
 commit;
