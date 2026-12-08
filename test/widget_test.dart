@@ -8,7 +8,7 @@ import 'package:al_ola_pharmacy/features/commerce.dart';
 void main(){
   final order=DemoOrder('DEMO-1','عنوان اختبار','الدفع عند الاستلام',{0:1},12);
   final routes=<String,Object?>{
-    '/':null,'/onboarding':null,'/login':null,'/register':null,'/reset':null,
+    '/':null,'/home':null,'/onboarding':null,'/login':null,'/register':null,'/reset':null,
     '/otp':const OtpArgs('example@example.com',true,false),'/categories':null,
     '/search':null,'/product':0,'/showcase':null,'/out_of_stock':null,
     '/prescription':null,'/prescription_review':null,'/cart':null,'/address':null,
@@ -22,11 +22,8 @@ void main(){
       SharedPreferences.setMockInitialValues({});
       await tester.binding.setSurfaceSize(const Size(390,884));
       addTearDown(()=>tester.binding.setSurfaceSize(null));
-      await tester.pumpWidget(const PharmacyApp(initialRoute:'/home'));
-      await tester.pumpAndSettle();
-      expect(tester.takeException(),isNull,reason:'Home screen must build');
-      final nav=tester.state<NavigatorState>(find.byType(Navigator).first);
-      nav.pushNamed(e.key,arguments:e.value);
+      final prefs=await SharedPreferences.getInstance();
+      await tester.pumpWidget(PharmacyApp(prefs:prefs,initialRoute:e.key,initialArguments:e.value));
       await tester.pumpAndSettle();
       expect(tester.takeException(),isNull,reason:e.key);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -37,9 +34,7 @@ void main(){
     SharedPreferences.setMockInitialValues({});
     await tester.binding.setSurfaceSize(const Size(390,884));
     addTearDown(()=>tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(const PharmacyApp(initialRoute:'/home'));
-    await tester.pumpAndSettle();
-    tester.state<NavigatorState>(find.byType(Navigator).first).pushNamed('/onboarding');
+    await tester.pumpWidget(const PharmacyApp(initialRoute:'/onboarding'));
     await tester.pumpAndSettle();
     expect(find.text('دواؤك، حتى بابك'),findsOneWidget);
     await tester.tap(find.text('التالي'));
@@ -49,5 +44,7 @@ void main(){
     await tester.pumpAndSettle();
     expect(find.text('اسأل صيدلانياً بثقة'),findsOneWidget);
     expect(tester.takeException(),isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 }

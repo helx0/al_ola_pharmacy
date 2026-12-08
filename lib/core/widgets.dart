@@ -9,7 +9,28 @@ class Logo extends StatelessWidget {
 class Brand extends StatelessWidget {
   final bool light;
   const Brand({super.key, this.light = false});
-  @override Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [const Logo(size: 44), const SizedBox(width: 8), Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('صيدلية العلا', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: light ? Colors.white : AppColors.ink)), Text('AL-OLA PHARMACY', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: light ? AppColors.ice : AppColors.secondaryText))])]);
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, constraints) {
+      final labels = Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('صيدلية العلا', maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: light ? Colors.white : AppColors.ink)),
+          Text('AL-OLA PHARMACY', maxLines: 1, overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: light ? AppColors.ice : AppColors.secondaryText)),
+        ],
+      );
+      return Row(mainAxisSize: MainAxisSize.min, children: [
+        const Logo(size: 44),
+        const SizedBox(width: 8),
+        if (constraints.hasBoundedWidth) Flexible(child: labels) else labels,
+      ]);
+    });
+  }
 }
 class ActionButton extends StatelessWidget {
   final String label; final VoidCallback? onPressed; final IconData icon;
