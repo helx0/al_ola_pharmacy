@@ -40,7 +40,29 @@ class ActionButton extends StatelessWidget {
 class Pill extends StatelessWidget {
   final String text; final VoidCallback? onTap; final bool dark; final IconData? icon;
   const Pill(this.text, {super.key, this.onTap, this.dark = false, this.icon});
-  @override Widget build(BuildContext context) => Material(color: dark ? AppColors.primary : AppColors.ice, borderRadius: BorderRadius.circular(999), child: InkWell(onTap: onTap, borderRadius: BorderRadius.circular(999), child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6), child: Row(mainAxisSize: MainAxisSize.min, children: [Text(text, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: dark ? Colors.white : AppColors.primary)), if(icon != null) ...[const SizedBox(width:4), Icon(icon, size: 16, color: dark ? Colors.white : AppColors.primary)]]))));
+  @override
+  Widget build(BuildContext context) => Material(
+    color: dark ? AppColors.primary : AppColors.ice,
+    borderRadius: BorderRadius.circular(999),
+    child: InkWell(
+      onTap: onTap, borderRadius: BorderRadius.circular(999),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: LayoutBuilder(builder: (context, constraints) {
+          final label = Text(text, textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: dark ? Colors.white : AppColors.primary));
+          return Row(mainAxisSize: MainAxisSize.min, children: [
+            if (constraints.hasBoundedWidth) Flexible(child: label) else label,
+            if(icon != null) ...[
+              const SizedBox(width:4),
+              Icon(icon, size: 16, color: dark ? Colors.white : AppColors.primary),
+            ],
+          ]);
+        }),
+      ),
+    ),
+  );
 }
 void notice(BuildContext context, String message) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 void openPage(BuildContext context, String route) => Navigator.of(context).pushNamed(route);

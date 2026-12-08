@@ -147,13 +147,16 @@ class _LiveStoreState extends State<LiveStore> {
     finally {if(mounted) setState(() => loading = false);}
   }
   void change(LiveProduct p, int delta) {
-    if (placing || uncertain || p.rx || p.stock == 0) return;
-    final n = ((cart[p.id] ?? 0) + delta).clamp(0, min(p.stock,99)).toInt();
+    if (placing || uncertain || (delta > 0 && (p.rx || p.stock == 0))) return;
+    final existing = cart[p.id] ?? 0;
+    final n = delta < 0 ? max(0,existing + delta) : (existing + delta).clamp(0,min(p.stock,99)).toInt();
     setState(() {if(n == 0){cart.remove(p.id);}else{cart[p.id] = n;}requestId = _requestId();});
   }
   Future<void> place() async {
     if (placing || cart.isEmpty || loading) return;
-    if (!uncertain && !products.any((p) => cart.containsKey(p.id))) return;
+    if (!uncertain && cart.keys.any((id) => !products.any((p) => p.id == id))) {
+      setState(() => error = 'تغير الكتالوج. احذف الأصناف غير المتاحة قبل إتمام الطلب.'); return;
+    }
     setState(() {placing = true;error = null;});
     try {
       final id = await widget.client.rpc('place_order', params: {
@@ -185,10 +188,10 @@ class _LiveStoreState extends State<LiveStore> {
     ]),
     if(p.description.isNotEmpty) Text(p.description),
     const SizedBox(height: 8),
-    if(!p.rx && p.stock > 0) Row(children: [
+    if((!p.rx && p.stock > 0) || cart.containsKey(p.id)) Row(children: [
       IconButton(tooltip: 'إنقاص', onPressed: placing || uncertain || !cart.containsKey(p.id) ? null : () => change(p,-1),icon:const Icon(Icons.remove_circle_outline)),
       Text('${cart[p.id] ?? 0}'),
-      IconButton(tooltip: 'إضافة',onPressed: placing || uncertain ? null : () => change(p,1),icon:const Icon(Icons.add_circle_outline)),
+      IconButton(tooltip: 'إضافة',onPressed: placing || uncertain || p.rx || p.stock <= (cart[p.id] ?? 0) ? null : () => change(p,1),icon:const Icon(Icons.add_circle_outline)),
     ]),
   ]));
   String status(String s) => const {'received':'تم استلام الطلب','confirmed':'تم التأكيد','preparing':'قيد التجهيز','out_for_delivery':'قيد التوصيل','delivered':'تم التسليم','cancelled':'ملغى'}[s] ?? 'قيد المتابعة';
@@ -210,6 +213,9 @@ class _LiveStoreState extends State<LiveStore> {
         if(tab == 1) ...[
           const SectionHeading('سلة المشتريات'),
           if(cart.isEmpty) const EmptyView(icon:Icons.shopping_basket_outlined,title:'السلة فارغة',subtitle:'اختر المنتجات المتاحة من المتجر.'),
+          for(final id in cart.keys.where((id) => !products.any((p) => p.id == id)))
+            ListTile(title:const Text('منتج لم يعد في الكتالوج'),trailing:IconButton(
+              tooltip:'حذف',icon:const Icon(Icons.delete_outline),onPressed:placing || uncertain ? null : () => setState(() {cart.remove(id);requestId = _requestId();}))),
           for(final p in selected) Padding(padding:const EdgeInsets.only(bottom:12),child:product(p,inCart:true)),
           if(cart.isNotEmpty) ...[
             const InfoStrip('الاستلام من الصيدلية والدفع عند الاستلام فقط. التوصيل والدفع الإلكتروني غير مفعّلين.'),
