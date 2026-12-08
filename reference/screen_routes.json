@@ -1,0 +1,177 @@
+[
+  {
+    "reference": "screens/splash/code.html",
+    "flutter_route": "/",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/01_ar/code.html",
+    "flutter_route": "/onboarding#1",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/02_ar/code.html",
+    "flutter_route": "/onboarding#2",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/03_ar/code.html",
+    "flutter_route": "/onboarding#3",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/login/code.html",
+    "flutter_route": "/login",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/register/code.html",
+    "flutter_route": "/register",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/otp_verification/code.html",
+    "flutter_route": "/otp",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/reset_password/code.html",
+    "flutter_route": "/reset",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/home/code.html",
+    "flutter_route": "/home",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/categories/code.html",
+    "flutter_route": "/categories",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/search_results/code.html",
+    "flutter_route": "/search",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/product_detail/code.html",
+    "flutter_route": "/product",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/product_showcase/code.html",
+    "flutter_route": "/showcase",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/out_of_stock/code.html",
+    "flutter_route": "/out_of_stock",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/upload_prescription/code.html",
+    "flutter_route": "/prescription",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/prescription_review/code.html",
+    "flutter_route": "/prescription_review",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/cart/code.html",
+    "flutter_route": "/cart",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/address/code.html",
+    "flutter_route": "/address",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/checkout/code.html",
+    "flutter_route": "/checkout",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/add_card/code.html",
+    "flutter_route": "/add_card",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/payment_failed/code.html",
+    "flutter_route": "/payment_failed",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/my_orders/code.html",
+    "flutter_route": "/orders",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/order_tracking/code.html",
+    "flutter_route": "/tracking",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/order_detail/code.html",
+    "flutter_route": "/order_detail",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/return_complaint/code.html",
+    "flutter_route": "/complaint",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/consult_setup/code.html",
+    "flutter_route": "/consult",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/specialists/code.html",
+    "flutter_route": "/specialists",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/pharmacist_chat/code.html",
+    "flutter_route": "/chat",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/pharmacist_call/code.html",
+    "flutter_route": "/call",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/account/code.html",
+    "flutter_route": "/account",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/edit_profile/code.html",
+    "flutter_route": "/edit_profile",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/med_reminders/code.html",
+    "flutter_route": "/reminders",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/notifications/code.html",
+    "flutter_route": "/notifications",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/help_support/code.html",
+    "flutter_route": "/help",
+    "visual_status": "not_render_verified"
+  },
+  {
+    "reference": "screens/offline/code.html",
+    "flutter_route": "/offline",
+    "visual_status": "not_render_verified"
+  }
+]

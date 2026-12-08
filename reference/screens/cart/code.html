@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السلة وحالة الروشتة — صيدلية العلا</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-emerald': '#1C6090',
+        'brand-deep': '#004A75',
+        'brand-mint': '#E8F2FF',
+        'brand-coral': '#FF7A59',
+        'brand-ink': '#161C23',
+        'brand-bg': '#F8F9FE',
+        'light-primary': '#1C6090',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#004A75',
+        'light-on-primary-container': '#E8F2FF',
+        'light-secondary': '#A7391E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF7A59',
+        'light-on-secondary-container': '#6E1500',
+        'light-tertiary': '#7D5400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F8F9FE',
+        'light-on-background': '#161C23',
+        'light-surface': '#F8F9FE',
+        'light-surface-dim': '#D9DADE',
+        'light-surface-bright': '#F8F9FE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E8F2FF',
+        'light-surface-container': '#EDEEF2',
+        'light-surface-container-high': '#E7E8EC',
+        'light-on-surface': '#161C23',
+        'light-on-surface-variant': '#41474F',
+        'light-outline': '#717880',
+        'light-outline-variant': '#C1C7D0',
+        'dark-primary': '#96CCFF',
+        'dark-on-primary': '#003353',
+        'dark-primary-container': '#1C6090',
+        'dark-on-primary-container': '#E8F2FF',
+        'dark-secondary': '#FFB4A2',
+        'dark-on-secondary': '#621100',
+        'dark-secondary-container': '#862208',
+        'dark-on-secondary-container': '#FF9B82',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#004A75',
+        'dark-on-background': '#FFFFFF',
+        'dark-surface': '#004A75',
+        'dark-surface-container-lowest': '#001D32',
+        'dark-surface-container-low': '#1C6090',
+        'dark-surface-container': '#191C1F',
+        'dark-surface-container-high': '#272A2E',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-variant': '#E8F2FF',
+        'dark-outline': '#8B919A',
+        'dark-outline-variant': '#41474F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '0px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Signature Steel Blue Curved Header -->
+    <header class="sticky top-0 z-20 bg-light-primary text-light-on-primary rounded-b-xl px-page-margin py-3.5 flex items-center justify-between gap-gutter-sm">
+      <a href="../home/Home.html" aria-label="العودة للرئيسية" class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <h1 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">سلة المشتريات</h1>
+      <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+        2 أصناف
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Compact Prescription Status Banner -->
+      <section class="rounded-lg bg-light-surface-container-low border border-light-primary/20 p-3 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">prescriptions</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">روشتة RX-482</span>
+              <span class="px-2 py-0.5 rounded-full bg-brand-coral/20 text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">قيد المراجعة</span>
+            </div>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">مرتبطة بـ أوغمنتين 1 جم</span>
+          </div>
+        </div>
+        <a href="../prescription-upload/PrescriptionUpload.html" class="font-label text-label-sm text-light-primary underline shrink-0" data-design-text-token="label-sm">
+          تغيير
+        </a>
+      </section>
+
+      <!-- Cart Items -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">المنتجات</h2>
+
+        <!-- Item 1: Prescription Item -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex items-center gap-gutter-sm">
+          <div class="w-16 h-16 rounded-md bg-light-surface-container-low flex items-center justify-center p-1 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKpeqT4EiLg8Q-M3D_w24P4bt1PirqwuKcb2cz-7wa4Pa15KNYsJ8s1WMh9iNVDlOZ8Iu44mETnsmeF5vlD9BgVd1Vbx7BkxWkqNOiaRWg6vwGIic88cQnXVXX5B_NUF9lRrDq2HVeb5GfZyLbHH3S3WR4OBJhIbvAA11jNxy7XUICdCzkP-BM50GLU8GTCR5XJ6W3UA-MJtT8UTsyEAxZU4YnVO8qKwMYoaaGRSwwVq9s_O9cFDOu5A" alt="أوغمنتين 1 جم" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5 min-w-0">
+            <span class="inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">
+              يتطلب وصفة
+            </span>
+            <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">أوغمنتين 1 جم</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">14 قرص · <strong class="text-light-primary tabular-nums">52.00 ر.ي</strong></span>
+          </div>
+          <div class="flex flex-col items-center gap-1 bg-light-surface-container-low rounded-md p-1 shrink-0">
+            <button type="button" onclick="updateQty(1, 1)" aria-label="زيادة" class="w-6 h-6 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            </button>
+            <span id="qty-1" class="font-label text-label-sm text-light-on-surface tabular-nums">1</span>
+            <button type="button" onclick="updateQty(1, -1)" aria-label="إنقاص" class="w-6 h-6 rounded-sm bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Item 2: OTC Item -->
+        <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex items-center gap-gutter-sm">
+          <div class="w-16 h-16 rounded-md bg-light-surface-container-low flex items-center justify-center p-1 shrink-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrArHnnYkiifHX1yxB15ovpKiDcyBzW0KwdMZCDDZGTGuDZdHn3pzyJktdfPkoz2uExoHJmSnAKCkiKD9z-NSahBHuOfD6pSu9lmKY7eGzk2-auwsUE0T4Ax9Ye3WVcYRDuv1a7VegJCPD3Kut3cZyRcVzxBEsoi07iPs1HX4MpfrvremOU3S8HkfBL1sC5qrVjT1UVAiM1NEVoMi-1NhqY76xertVLmnXiJaQu_XduyFFH2jjNDueDfEA" alt="باراسيتامول 1 جم" class="w-full h-full object-contain">
+          </div>
+          <div class="flex-1 flex flex-col gap-0.5 min-w-0">
+            <span class="inline-flex items-center self-start px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm" data-design-text-token="label-sm">
+              متوفر
+            </span>
+            <h3 class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">باراسيتامول 1 جم</h3>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">24 قرص · <strong class="text-light-primary tabular-nums">14.50 ر.ي</strong></span>
+          </div>
+          <div class="flex flex-col items-center gap-1 bg-light-surface-container-low rounded-md p-1 shrink-0">
+            <button type="button" onclick="updateQty(2, 1)" aria-label="زيادة" class="w-6 h-6 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+            </button>
+            <span id="qty-2" class="font-label text-label-sm text-light-on-surface tabular-nums">1</span>
+            <button type="button" onclick="updateQty(2, -1)" aria-label="إنقاص" class="w-6 h-6 rounded-sm bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">remove</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Delivery vs Branch Pickup -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">طريقة الاستلام</h2>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="setDelivery(&#39;express&#39;, this)" class="del-opt rounded-lg bg-light-surface-container-low border-2 border-light-primary p-3 flex flex-col items-start gap-0.5 text-right transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-xs text-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">توصيل سريع</span>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">30–45 دقيقة · 12 ر.ي</span>
+          </button>
+
+          <button type="button" onclick="setDelivery(&#39;pickup&#39;, this)" class="del-opt rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-start gap-0.5 text-right transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">storefront</span>
+              <span class="font-title text-label-lg text-light-on-surface" data-design-text-token="label-lg">استلام من الفرع</span>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">فرع العليا · مجاناً</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Summary -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3.5 flex flex-col gap-gutter-xs mt-auto">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">المجموع الفرعي</span>
+          <span id="subtotal" class="font-title text-label-lg text-light-on-surface tabular-nums">66.50 ر.ي</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">رسوم التوصيل</span>
+          <span id="delivery-fee" class="font-title text-label-lg text-light-on-surface tabular-nums">12.00 ر.ي</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+          <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">الإجمالي</span>
+          <span id="grand-total" class="font-headline text-headline-md text-light-primary tabular-nums">78.50 ر.ي</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Sticky Bottom CTA -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-3">
+      <a href="../address/Address.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full py-3 px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:bg-light-primary-container transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">المتابعة لاختيار العنوان</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    const state = { q1: 1, q2: 1, fee: 12 };
+    function updateQty(item, delta) {
+      if (item === 1) state.q1 = Math.max(1, state.q1 + delta);
+      if (item === 2) state.q2 = Math.max(1, state.q2 + delta);
+      document.getElementById('qty-1').textContent = state.q1;
+      document.getElementById('qty-2').textContent = state.q2;
+      recalc();
+    }
+    function setDelivery(type, btn) {
+      state.fee = type === 'express' ? 12 : 0;
+      document.querySelectorAll('.del-opt').forEach(el => {
+        el.className = 'del-opt rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-3 flex flex-col items-start gap-0.5 text-right transition-colors duration-state-change';
+      });
+      btn.className = 'del-opt rounded-lg bg-light-surface-container-low border-2 border-light-primary p-3 flex flex-col items-start gap-0.5 text-right transition-colors duration-state-change';
+      recalc();
+    }
+    function recalc() {
+      const sub = state.q1 * 52 + state.q2 * 14.5;
+      document.getElementById('subtotal').textContent = `${sub.toFixed(2)} ر.ي`;
+      document.getElementById('delivery-fee').textContent = state.fee === 0 ? 'مجاناً' : `${state.fee.toFixed(2)} ر.ي`;
+      document.getElementById('grand-total').textContent = `${(sub + state.fee).toFixed(2)} ر.ي`;
+    }
+  </script>
+
+
+</body></html>
